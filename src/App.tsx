@@ -8,6 +8,7 @@ import About from "./components/sections/About";
 import Industries from "./components/sections/Industries";
 import HowItWorks from "./components/sections/HowItWorks";
 import Contact from "./components/sections/Contact";
+import Faq from "./components/sections/Faq";
 import Footer from "./components/layout/Footer";
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <About />
         <Industries />
         <HowItWorks />
+        <Faq />
         <Contact service={service} onServiceChange={setService} />
       </main>
       <Footer />

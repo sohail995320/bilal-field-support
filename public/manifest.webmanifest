@@ -1,0 +1,20 @@
+{
+  "name": "Bilal Ahmad Khan – Field Support Services",
+  "short_name": "Bilal Field Support",
+  "description": "Field support and manpower services in Saudi Arabia.",
+  "lang": "en-SA",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071a28",
+  "theme_color": "#071b2a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

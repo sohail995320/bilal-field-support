@@ -454,3 +454,9 @@ textarea.form-control { resize: vertical; min-height: 94px; }
 }
 @media (min-width: 1200px) { .mobile-nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+.faq-section { background: #f4f5f3; }
+.faq-list { display: grid; gap: 14px; max-width: 900px; }
+.faq-item { background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 22px 26px; }
+.faq-item summary { cursor: pointer; list-style-position: outside; }
+.faq-item h3 { display: inline; font-size: 16px; font-weight: 800; letter-spacing: -.3px; line-height: 1.6; }
+.faq-item p { color: var(--muted); font-size: 13px; margin-top: 12px; }

@@ -50,6 +50,7 @@
     <meta property="og:image" content="https://bilal-field-support.web.app/images/social-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:alt" content="Illustrative field-support scene with workers wearing protective equipment" />
     <meta property="og:locale" content="en_SA" />
     <meta property="og:locale:alternate" content="ar_SA" />
@@ -71,6 +72,9 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Bilal Field Support" />
 
     <!-- Performance -->
     <meta http-equiv="x-dns-prefetch-control" content="on" />
@@ -223,6 +227,36 @@
               "name": "Saudi Arabia"
             },
             "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://bilal-field-support.web.app/#webpage",
+            "url": "https://bilal-field-support.web.app/",
+            "name": "Bilal Ahmad Khan | Field Support Services Saudi Arabia",
+            "description": "Field support and manpower services in Saudi Arabia for projects, work sites, warehouses and operational requirements.",
+            "isPartOf": { "@id": "https://bilal-field-support.web.app/#website" },
+            "about": { "@id": "https://bilal-field-support.web.app/#organization" },
+            "inLanguage": ["en-SA", "ar-SA"],
+            "breadcrumb": { "@id": "https://bilal-field-support.web.app/#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://bilal-field-support.web.app/#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://bilal-field-support.web.app/" },
+              { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://bilal-field-support.web.app/#services" },
+              { "@type": "ListItem", "position": 3, "name": "FAQ", "item": "https://bilal-field-support.web.app/#faq" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://bilal-field-support.web.app/#faq",
+            "mainEntity": [
+              { "@type": "Question", "name": "What field support services do you provide?", "acceptedAnswer": { "@type": "Answer", "text": "Loading and unloading, cleaning and site tidying, supporting execution teams, material handling and transport, organizing stores and sites, assembly and disassembly support, general support works, and waste removal." } },
+              { "@type": "Question", "name": "Where do you provide support?", "acceptedAnswer": { "@type": "Answer", "text": "We provide field support services in Saudi Arabia. Share your work-site location when you contact us so we can discuss suitable arrangements." } },
+              { "@type": "Question", "name": "How do I request a support team?", "acceptedAnswer": { "@type": "Answer", "text": "Call +966 59 851 4436, message us on WhatsApp, or use the request form on this page. It helps to share the service type, site location, number of workers and required date." } },
+              { "@type": "Question", "name": "Can I contact you in Arabic or English?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can contact Bilal Ahmad Khan Field Support Services in Arabic or English by phone or WhatsApp." } }
+            ]
           }
         ]
       }
