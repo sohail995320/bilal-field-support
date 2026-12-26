@@ -1,0 +1,65 @@
+import { useState, type FormEvent, type ReactNode } from "react";
+import { Check, MapPin, MessageCircle, Phone, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../../i18n/LanguageContext";
+import { business, services, whatsappUrl } from "../../data/business";
+import DirectionArrow from "../shared/DirectionArrow";
+
+export default function Contact({ service, onServiceChange }: { service: string; onServiceChange: (service: string) => void }) {
+  const { isArabic, language } = useLanguage();
+  const [preparedUrl, setPreparedUrl] = useState("");
+  const [preparedFor, setPreparedFor] = useState({ language, service });
+  const [formError, setFormError] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const value = (key: string) => String(data.get(key) ?? "").trim() || "—";
+    if (["name", "phone", "location"].some(key => !String(data.get(key) ?? "").trim())) {
+      setFormError(true); return;
+    }
+    setFormError(false);
+    const selected = services.find(item => item.id === service);
+    const serviceLabel = selected ? (isArabic ? selected.ar : selected.en) : (isArabic ? "أخرى / غير متأكد" : "Other / not sure");
+    const labels = isArabic ? ["الاسم", "الشركة", "الهاتف / واتساب", "الخدمة المطلوبة", "عدد العمال", "الموقع", "التاريخ المطلوب", "تفاصيل إضافية"] : ["Name", "Company", "Phone / WhatsApp", "Required service", "Number of workers", "Location", "Required date", "Additional details"];
+    const values = [value("name"), value("company"), value("phone"), serviceLabel, value("workers"), value("location"), value("date"), value("message")];
+    const message = [isArabic ? "السلام عليكم، أرغب في طلب خدمات الدعم الميداني." : "Hello, I would like to request field support.", "", ...labels.map((label, index) => `${label}: ${values[index]}`)].join("\n");
+    const url = whatsappUrl(isArabic, message);
+    setPreparedUrl(url);
+    setPreparedFor({ language, service });
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  return <section id="contact" className="section contact-section" aria-labelledby="contact-heading"><div className="container contact-grid">
+    <div className="contact-copy"><p className="eyebrow">{isArabic ? "لنتحدث عن متطلباتكم" : "LET’S GET TO WORK"}</p><h2 id="contact-heading">{isArabic ? <>أخبرنا بما تحتاجه.<br /><em>ولنبدأ الحديث.</em></> : <>Tell us what you need.<br /><em>We’ll take it from there.</em></>}</h2><p>{isArabic ? "شاركنا نوع المهمة وموقع العمل والموعد المطلوب. سنتحدث معك مباشرة لمناقشة الدعم المناسب." : "Share the task, the location and when you need support. Speak with us directly about the right arrangements."}</p>
+      <div className="contact-options">
+        <a href={`tel:${business.phone}`}><span className="contact-icon"><Phone size={21} aria-hidden="true" /></span><span><small>{isArabic ? "اتصل بنا" : "CALL US"}</small><strong dir="ltr">{business.phoneDisplay}</strong></span><ArrowUpRight className="contact-option-arrow" size={20} aria-hidden="true" /></a>
+        <a href={whatsappUrl(isArabic)} target="_blank" rel="noopener noreferrer"><span className="contact-icon"><MessageCircle size={21} aria-hidden="true" /></span><span><small>{isArabic ? "واتساب" : "WHATSAPP"}</small><strong>{isArabic ? "ابدأ محادثة مباشرة" : "Start a direct conversation"}</strong></span><ArrowUpRight className="contact-option-arrow" size={20} aria-hidden="true" /></a>
+        <div><span className="contact-icon"><MapPin size={21} aria-hidden="true" /></span><span><small>{isArabic ? "الموقع" : "LOCATION"}</small><strong>{isArabic ? "المملكة العربية السعودية" : "Kingdom of Saudi Arabia"}</strong></span></div>
+      </div>
+      <div className="inquiry-checklist"><h3>{isArabic ? "يساعدنا أن نعرف" : "Helpful to have ready"}</h3><ul>{(isArabic ? ["نوع الخدمة وموقع العمل", "عدد العمال والموعد المطلوب"] : ["Service type and site location", "Number of workers and required date"]).map(text => <li key={text}><Check size={16} aria-hidden="true" />{text}</li>)}</ul></div>
+    </div>
+    <div className="inquiry-panel"><div className="form-heading"><span className="form-heading-icon"><MessageCircle size={23} aria-hidden="true" /></span><div><h3>{isArabic ? "اطلب الدعم الميداني" : "Request field support"}</h3><p>{isArabic ? "أكمل التفاصيل، ثم راجع رسالتك في واتساب." : "Add your details, then review your message in WhatsApp."}</p></div></div>
+      <form onSubmit={handleSubmit} onInput={() => { setPreparedUrl(""); setFormError(false); }}>
+        <p className="required-note">{isArabic ? "الحقول المشار إليها بعلامة * مطلوبة." : "Fields marked * are required."}</p>
+        <div className="form-grid">
+          <Field id="inquiry-name" label={isArabic ? "الاسم *" : "Your name *"}><input id="inquiry-name" name="name" required maxLength={100} autoComplete="name" placeholder={isArabic ? "الاسم الكامل" : "Full name"} className="form-control" /></Field>
+          <Field id="inquiry-company" label={isArabic ? "الشركة" : "Company"}><input id="inquiry-company" name="company" maxLength={120} autoComplete="organization" placeholder={isArabic ? "اسم الشركة" : "Company name"} className="form-control" /></Field>
+          <Field id="inquiry-phone" label={isArabic ? "الهاتف / واتساب *" : "Phone / WhatsApp *"}><input id="inquiry-phone" name="phone" type="tel" inputMode="tel" required maxLength={30} autoComplete="tel" dir="ltr" placeholder="+966 …" className="form-control" /></Field>
+          <Field id="inquiry-service" label={isArabic ? "الخدمة المطلوبة *" : "Required service *"}><select id="inquiry-service" name="service" required value={service} onChange={event => { onServiceChange(event.target.value); setPreparedUrl(""); }} className="form-control"><option value="">{isArabic ? "اختر الخدمة" : "Select a service"}</option>{services.map(item => <option key={item.id} value={item.id}>{isArabic ? item.ar : item.en}</option>)}<option value="other">{isArabic ? "أخرى / غير متأكد" : "Other / not sure"}</option></select></Field>
+          <Field id="inquiry-workers" label={isArabic ? "عدد العمال" : "Number of workers"}><input id="inquiry-workers" name="workers" type="number" min="1" step="1" inputMode="numeric" placeholder={isArabic ? "مثال: ٥" : "e.g. 5"} className="form-control" /></Field>
+          <Field id="inquiry-date" label={isArabic ? "التاريخ المطلوب" : "Required date"}><input id="inquiry-date" name="date" type="date" className="form-control" /></Field>
+          <Field id="inquiry-location" label={isArabic ? "موقع العمل *" : "Site location *"} wide><input id="inquiry-location" name="location" required maxLength={160} placeholder={isArabic ? "المدينة / موقع العمل" : "City / work site"} className="form-control" /></Field>
+          <Field id="inquiry-message" label={isArabic ? "تفاصيل إضافية" : "Anything else we should know?"} wide><textarea id="inquiry-message" name="message" rows={3} maxLength={1500} placeholder={isArabic ? "أخبرنا بالمزيد عن طبيعة العمل..." : "A little more about the work…"} className="form-control" /></Field>
+        </div>
+        <button type="submit" className="button button-orange submit-button">{isArabic ? "متابعة عبر واتساب" : "Continue to WhatsApp"}<DirectionArrow /></button>
+        {formError && <p className="form-error" role="alert">{isArabic ? "يرجى إدخال الاسم والهاتف والموقع، دون تركها فارغة." : "Please enter your name, phone and location; spaces alone are not valid."}</p>}
+        {preparedUrl && preparedFor.language === language && preparedFor.service === service && <div className="form-status" role="status"><p>{isArabic ? "رسالتك جاهزة. راجعها واضغط إرسال في واتساب. إذا لم يفتح واتساب، استخدم الرابط أدناه." : "Your message is ready. Review it and press Send in WhatsApp. If WhatsApp did not open, use the link below."}</p><a href={preparedUrl} target="_blank" rel="noopener noreferrer">{isArabic ? "افتح رسالة واتساب" : "Open your WhatsApp message"}<DirectionArrow size={15} /></a></div>}
+        <p className="form-note">{isArabic ? "يفتح هذا النموذج واتساب برسالة جاهزة للمراجعة. لا يرسل الطلب تلقائياً ولا يخزن بياناتك على هذا الموقع." : "This opens WhatsApp with a message for you to review and send. Your inquiry is not sent automatically or stored on this website."}</p>
+      </form>
+    </div>
+  </div></section>;
+}
+
+function Field({ id, label, children, wide = false }: { id: string; label: string; children: ReactNode; wide?: boolean }) {
+  return <div className={wide ? "field field-wide" : "field"}><label htmlFor={id}>{label}</label>{children}</div>;
+}
