@@ -1,0 +1,225 @@
+{
+  "engine": "153.0.8010.0",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    430,
+    640,
+    768,
+    820,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "layouts": [
+    {
+      "language": "en",
+      "width": 320,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 375,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 430,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 640,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 820,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 1920,
+      "status": "PASS"
+    },
+    {
+      "language": "en",
+      "width": 2560,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 320,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 360,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 375,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 430,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 640,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 768,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 820,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 1024,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 1280,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 1920,
+      "status": "PASS"
+    },
+    {
+      "language": "ar",
+      "width": 2560,
+      "status": "PASS"
+    }
+  ],
+  "accessibility": [
+    {
+      "language": "en",
+      "width": 390,
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "language": "ar",
+      "width": 390,
+      "violations": [],
+      "passes": 25
+    },
+    {
+      "language": "ar",
+      "width": 1440,
+      "violations": [],
+      "passes": 25
+    }
+  ],
+  "functional": [
+    {
+      "language": "en",
+      "status": "PASS",
+      "checks": [
+        "all section/service links",
+        "8 services / 7 industries / one H1",
+        "phone/WhatsApp links",
+        "menu + Escape + focus + anchor offsets",
+        "service preselection",
+        "required-field validation",
+        "eight structured inquiry fields and special-character encoding",
+        "blocked-popup fallback",
+        "language switch preserves input/service",
+        "localized submitted message",
+        "stale language/service draft hidden",
+        "whitespace validation",
+        "back-to-top"
+      ]
+    },
+    {
+      "language": "ar",
+      "status": "PASS",
+      "checks": [
+        "all section/service links",
+        "8 services / 7 industries / one H1",
+        "phone/WhatsApp links",
+        "menu + Escape + focus + anchor offsets",
+        "service preselection",
+        "required-field validation",
+        "eight structured inquiry fields and special-character encoding",
+        "blocked-popup fallback",
+        "language switch preserves input/service",
+        "localized submitted message",
+        "stale language/service draft hidden",
+        "whitespace validation",
+        "back-to-top"
+      ]
+    },
+    {
+      "status": "PASS",
+      "checks": [
+        "language preference persists after reload",
+        "language switching works when browser storage is blocked"
+      ]
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}
