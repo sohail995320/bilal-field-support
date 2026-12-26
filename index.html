@@ -15,12 +15,17 @@
 
     <meta
       name="keywords"
-      content="field support services Saudi Arabia, manpower support Saudi Arabia, loading unloading services, site cleaning support, material handling, warehouse support, workforce support Saudi Arabia"
+      content="field support services Saudi Arabia, manpower support Saudi Arabia, loading unloading services, site cleaning support, material handling, warehouse support, workforce support Saudi Arabia, خدمات الدعم الميداني السعودية, عمالة مساندة, تحميل وتنزيل, تنظيف مواقع, مناولة مواد, دعم مستودعات"
     />
 
     <meta name="author" content="Bilal Ahmad Khan Field Support Services" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://bilal-field-support.web.app/" />
+    <link rel="alternate" hreflang="en-SA" href="https://bilal-field-support.web.app/" />
+    <link rel="alternate" hreflang="ar-SA" href="https://bilal-field-support.web.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://bilal-field-support.web.app/" />
+    <meta name="geo.region" content="SA" />
+    <meta name="rating" content="general" />
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="/images/site-team-960.webp" imagesrcset="/images/site-team-640.webp 640w, /images/site-team-960.webp 960w, /images/site-team-1536.webp 1536w" imagesizes="(max-width: 760px) 100vw, 85vw" fetchpriority="high" />
 
@@ -72,18 +77,154 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://bilal-field-support.web.app/#organization",
-        "name": "Bilal Ahmad Khan – Field Support Services",
-        "alternateName": "خدمات الدعم الميداني – بلال أحمد خان",
-        "url": "https://bilal-field-support.web.app/",
-        "telephone": "+966598514436",
-        "areaServed": { "@type": "Country", "name": "Saudi Arabia" },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+966598514436",
-          "contactType": "customer service"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://bilal-field-support.web.app/#organization",
+            "name": "Bilal Ahmad Khan – Field Support Services",
+            "alternateName": "خدمات الدعم الميداني – بلال أحمد خان",
+            "url": "https://bilal-field-support.web.app/",
+            "telephone": "+966598514436",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+966598514436",
+              "contactType": "customer service",
+              "availableLanguage": [
+                "en",
+                "ar"
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://bilal-field-support.web.app/#website",
+            "url": "https://bilal-field-support.web.app/",
+            "name": "Bilal Ahmad Khan | Field Support Services Saudi Arabia",
+            "publisher": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "inLanguage": [
+              "en",
+              "ar"
+            ]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-loading",
+            "name": "Loading & Unloading",
+            "description": "Practical help to load, unload and move goods at your site or warehouse.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-cleaning",
+            "name": "Cleaning & Site Tidying",
+            "description": "General cleaning and tidying to keep working areas organized.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-execution",
+            "name": "Supporting Execution Teams",
+            "description": "Additional manpower to support your project team and everyday site tasks.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-materials",
+            "name": "Material Handling & Transport",
+            "description": "Assistance with handling and moving materials, equipment and supplies.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-organization",
+            "name": "Organizing Stores & Sites",
+            "description": "Organizing materials, storage areas and working spaces.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-assembly",
+            "name": "Support for Assembly & Disassembly",
+            "description": "General manpower assistance for assembly and dismantling activities.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-general",
+            "name": "General Support Works",
+            "description": "Flexible support for your day-to-day operational requirements.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          },
+          {
+            "@type": "Service",
+            "@id": "https://bilal-field-support.web.app/#service-waste",
+            "name": "Waste Removal & Disposal",
+            "description": "Help collecting, moving and clearing general waste from work areas.",
+            "provider": {
+              "@id": "https://bilal-field-support.web.app/#organization"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "Saudi Arabia"
+            },
+            "url": "https://bilal-field-support.web.app/#services"
+          }
+        ]
       }
     </script>
   </head>
