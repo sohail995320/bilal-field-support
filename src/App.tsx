@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { services } from "./data/business";
 import { useLanguage } from "./i18n/LanguageContext";
 import Navbar from "./components/layout/Navbar";
 import Hero from "./components/sections/Hero";
@@ -12,8 +13,24 @@ import Faq from "./components/sections/Faq";
 import Footer from "./components/layout/Footer";
 
 function App() {
-  const [service, setService] = useState("");
+  const [service, setService] = useState(() => {
+    const match = window.location.hash.match(/service=([a-z-]+)/);
+    return match && services.some(s => s.id === match[1]) ? match[1] : "";
+  });
   const { isArabic } = useLanguage();
+
+  useEffect(() => {
+    const onHash = () => {
+      const match = window.location.hash.match(/service=([a-z-]+)/);
+      if (match && services.some(s => s.id === match[1])) setService(match[1]);
+      if (window.location.hash.startsWith("#contact")) {
+        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    addEventListener("hashchange", onHash);
+    if (window.location.hash.startsWith("#contact?")) onHash();
+    return () => removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

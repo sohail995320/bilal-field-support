@@ -34,14 +34,14 @@ export default function Hero() {
             <a href="#contact" className="button button-orange">{isArabic ? "اطلب فريق دعم" : "Request a team"}<DirectionArrow /></a>
             <a href={whatsappUrl(isArabic)} target="_blank" rel="noopener noreferrer" className="button button-outline-light"><MessageCircle size={18} aria-hidden="true" />{isArabic ? "تواصل عبر واتساب" : "WhatsApp us"}</a>
           </div>
-          <a className="hero-phone" href={`tel:${business.phone}`}><Phone size={15} aria-hidden="true" /><span>{isArabic ? "للاتصال المباشر" : "Let’s talk about your requirement"}</span><bdi>{business.phoneDisplay}</bdi></a>
+          <a className="hero-phone" href={`tel:${business.phone}`}><Phone size={15} aria-hidden="true" /><span>{isArabic ? "للاتصال المباشر" : "Let’s talk about your requirement"}</span>{" "}<bdi>{business.phoneDisplay}</bdi></a>
           <div className="hero-stats">
-            <div><strong data-count="8">8</strong><span>{isArabic ? "خدمات ميدانية" : "Field services"}</span></div>
-            <div><strong data-count="2">2</strong><span>{isArabic ? "العربية والإنجليزية" : "Arabic & English"}</span></div>
-            <div><strong data-count="1">1</strong><span>{isArabic ? "نقطة تواصل واحدة" : "Point of contact"}</span></div>
+            <div><strong data-count="8">8</strong>{" "}<span>{isArabic ? "خدمات ميدانية" : "Field services"}</span></div>
+            <div><strong data-count="2">2</strong>{" "}<span>{isArabic ? "العربية والإنجليزية" : "Arabic & English"}</span></div>
+            <div><strong data-count="1">1</strong>{" "}<span>{isArabic ? "نقطة تواصل واحدة" : "Point of contact"}</span></div>
           </div>
         </div>
-        <div className="hero-caption"><span className="caption-rule" /><span>{isArabic ? "مساندة في الموقع. اهتمام بالتفاصيل." : "On-site support. Attention to the details."}<small>{isArabic ? "صورة توضيحية للخدمات" : "Illustrative service imagery"}</small></span></div>
+        <div className="hero-caption"><span className="caption-rule" /><span>{isArabic ? "مساندة في الموقع. اهتمام بالتفاصيل." : "On-site support. Attention to the details."}{" "}<small>{isArabic ? "صورة توضيحية للخدمات" : "Illustrative service imagery"}</small></span></div>
       </div>
     </section>
     <div className="benefits-strip"><div className="container benefits-inner">
@@ -49,7 +49,9 @@ export default function Hero() {
     </div></div>
     <div className="services-marquee" aria-hidden="true">
       <div className="marquee-track">
-        {[...services, ...services].map((s, i) => <span key={`${s.id}-${i}`}>{isArabic ? s.ar : s.en}<i>◆</i></span>)}
+        {[0, 1].map(copy => <div className="marquee-group" key={copy} dir={isArabic ? "rtl" : "ltr"}>
+          {services.map(s => <span key={s.id}>{isArabic ? s.ar : s.en} <i>◆</i></span>)}
+        </div>)}
       </div>
     </div>
   </>;

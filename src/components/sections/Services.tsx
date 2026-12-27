@@ -28,9 +28,9 @@ export default function Services({ onRequest }: { onRequest: (service: string) =
     </div>
     <div className="service-grid">
       {services.map((service, index) => <article className={`service-card scene-${service.id}`} key={service.id} id={`service-${service.id}`}>
-        <div className={`service-photo kb-${index % 4}`}><ServiceImage scene={service.image} /><span className="service-scene-shade" aria-hidden="true" /><SceneIcon id={service.id} /><span className="service-number" dir="ltr">0{index + 1}</span></div>
+        <div className={`service-photo kb-${index % 4} visual-${service.id}`}><ServiceImage scene={service.image} /><span className="service-scene-shade" aria-hidden="true" /><SceneIcon id={service.id} /><span className="service-number" dir="ltr">0{index + 1}</span></div>
         <div className="service-copy"><h3>{isArabic ? service.ar : service.en}</h3><p>{isArabic ? service.descriptionAr : service.descriptionEn}</p>
-          <a href="#contact" className="service-link" onClick={() => onRequest(service.id)} aria-label={`${isArabic ? "اطلب خدمة " : "Request "}${isArabic ? service.ar : service.en}`}><span>{isArabic ? "اطلب هذه الخدمة" : "Request this service"}</span><DirectionArrow size={17} /></a>
+          <a href={`#contact?service=${service.id}`} className="service-link" onClick={() => onRequest(service.id)} aria-label={`${isArabic ? "اطلب خدمة " : "Request "}${isArabic ? service.ar : service.en}`}><span>{isArabic ? "اطلب هذه الخدمة" : "Request this service"}</span><DirectionArrow size={17} /></a>
         </div>
       </article>)}
     </div>
