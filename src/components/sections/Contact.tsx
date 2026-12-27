@@ -3,6 +3,7 @@ import { Check, MapPin, MessageCircle, Phone, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "../../i18n/LanguageContext";
 import { business, services, whatsappUrl } from "../../data/business";
 import DirectionArrow from "../shared/DirectionArrow";
+import { saveLead } from "../../lib/firebase";
 
 export default function Contact({ service, onServiceChange }: { service: string; onServiceChange: (service: string) => void }) {
   const { isArabic, language } = useLanguage();
@@ -63,6 +64,13 @@ export default function Contact({ service, onServiceChange }: { service: string;
     const labels = isArabic ? ["الاسم", "الشركة", "الهاتف / واتساب", "الخدمة المطلوبة", "عدد العمال", "الموقع", "التاريخ المطلوب", "تفاصيل إضافية"] : ["Name", "Company", "Phone / WhatsApp", "Required service", "Number of workers", "Location", "Required date", "Additional details"];
     const values = [value("name"), value("company"), value("phone"), serviceLabel, value("workers"), value("location"), value("date"), value("message")];
     const message = [isArabic ? "السلام عليكم، أرغب في طلب خدمات الدعم الميداني." : "Hello, I would like to request field support.", "", ...labels.map((label, index) => `${label}: ${values[index]}`)].join("\n");
+    // Save the lead for the owner dashboard, then continue to WhatsApp.
+    // Fire-and-forget: a save failure must never block the customer.
+    void saveLead({
+      name: value("name"), phone: value("phone"), service,
+      location: value("location"), date: value("date"), message: value("message"),
+      company: value("company"), workers: value("workers"),
+    });
     const url = whatsappUrl(isArabic, message);
     setPreparedUrl(url);
     setPreparedFor({ language, service });
@@ -94,7 +102,7 @@ export default function Contact({ service, onServiceChange }: { service: string;
         <button type="submit" className="button button-orange submit-button">{isArabic ? "متابعة عبر واتساب" : "Continue to WhatsApp"}<DirectionArrow /></button>
         {formError && <p className="form-error" role="alert">{isArabic ? "يرجى إدخال الاسم والهاتف والموقع، دون تركها فارغة." : "Please enter your name, phone and location; spaces alone are not valid."}</p>}
         {preparedUrl && preparedFor.language === language && preparedFor.service === service && <div className="form-status" role="status"><p>{isArabic ? "رسالتك جاهزة. راجعها واضغط إرسال في واتساب. إذا لم يفتح واتساب، استخدم الرابط أدناه." : "Your message is ready. Review it and press Send in WhatsApp. If WhatsApp did not open, use the link below."}</p><a href={preparedUrl} target="_blank" rel="noopener noreferrer">{isArabic ? "افتح رسالة واتساب" : "Open your WhatsApp message"}<DirectionArrow size={15} /></a></div>}
-        <p className="form-note">{isArabic ? "يفتح هذا النموذج واتساب برسالة جاهزة للمراجعة. لا يرسل الطلب تلقائياً ولا يخزن بياناتك على هذا الموقع." : "This opens WhatsApp with a message for you to review and send. Your inquiry is not sent automatically or stored on this website."}</p>
+        <p className="form-note">{isArabic ? "يُحفظ طلبك لدينا لمتابعته، ثم يفتح واتساب برسالة جاهزة للمراجعة والإرسال." : "Your request is saved so we can follow up, then WhatsApp opens with a message for you to review and send."}</p>
       </form>
     </div>
   </div></section>;

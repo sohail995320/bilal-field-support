@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { services } from "./data/business";
 import { useLanguage } from "./i18n/LanguageContext";
 import Navbar from "./components/layout/Navbar";
@@ -12,12 +12,21 @@ import Contact from "./components/sections/Contact";
 import Faq from "./components/sections/Faq";
 import Footer from "./components/layout/Footer";
 
+const OwnerDashboard = lazy(() => import("./components/OwnerDashboard"));
+
 function App() {
   const [service, setService] = useState(() => {
     const match = window.location.hash.match(/service=([a-z-]+)/);
     return match && services.some(s => s.id === match[1]) ? match[1] : "";
   });
   const { isArabic } = useLanguage();
+  const [isOwnerRoute, setIsOwnerRoute] = useState(() => window.location.hash.startsWith("#owner"));
+
+  useEffect(() => {
+    const onRoute = () => setIsOwnerRoute(window.location.hash.startsWith("#owner"));
+    addEventListener("hashchange", onRoute);
+    return () => removeEventListener("hashchange", onRoute);
+  }, []);
 
   useEffect(() => {
     const onHash = () => {
@@ -112,6 +121,14 @@ function App() {
       tiltCards.forEach((c) => { c.removeEventListener("pointermove", onMove); c.removeEventListener("pointerleave", onLeave); });
     };
   }, [isArabic]);
+
+  if (isOwnerRoute) {
+    return (
+      <Suspense fallback={<p style={{ padding: 24, fontSize: 18 }}>Loading…</p>}>
+        <OwnerDashboard />
+      </Suspense>
+    );
+  }
 
   return (
     <>
