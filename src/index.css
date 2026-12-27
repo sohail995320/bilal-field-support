@@ -530,3 +530,34 @@ textarea.form-control { resize: vertical; min-height: 94px; }
   .hero-route, .hero-glow { display: none; }
   .hero h1 em { color: var(--orange); -webkit-background-clip: initial; background-clip: initial; }
 }
+
+/* Animated service scenes (video-like, no video files) */
+.service-photo img{animation:kb-a 14s ease-in-out infinite alternate;will-change:transform}
+.service-photo.kb-1 img{animation-name:kb-b}.service-photo.kb-2 img{animation-name:kb-c}.service-photo.kb-3 img{animation-name:kb-d}
+@keyframes kb-a{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.18) translate(-2.5%,-2%)}}
+@keyframes kb-b{from{transform:scale(1.16) translate(2%,1%)}to{transform:scale(1.03) translate(-1%,0)}}
+@keyframes kb-c{from{transform:scale(1.04) translate(-2%,1.5%)}to{transform:scale(1.2) translate(2%,-1.5%)}}
+@keyframes kb-d{from{transform:scale(1.18) translate(0,-2%)}to{transform:scale(1.05) translate(0,1.5%)}}
+.service-card:hover .service-photo img{animation-duration:5s}
+.service-scene-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(7,26,40,.55));opacity:.75;transition:opacity .35s;pointer-events:none}
+.service-card:hover .service-scene-shade{opacity:1;background:linear-gradient(180deg,rgba(247,139,56,.12),rgba(7,26,40,.68))}
+.service-scene-icon{position:absolute;inset-inline-end:14px;bottom:12px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(7,26,40,.72);color:#ffb26b;backdrop-filter:blur(4px);box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .35s,background .35s}
+.service-scene-icon svg{width:32px;height:32px;overflow:visible}
+.service-card:hover .service-scene-icon{transform:scale(1.18) rotate(-4deg);background:var(--orange,#f78b38);color:#071a28}
+.si-lift{animation:si-lift 2.2s ease-in-out infinite}.si-arrow{animation:si-arrow 2.2s ease-in-out infinite}
+@keyframes si-lift{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+@keyframes si-arrow{0%,100%{opacity:.4}50%{opacity:1}}
+.si-sweep{transform-origin:24px 30px;animation:si-sweep 2s ease-in-out infinite}.si-spark{animation:si-arrow 1.4s ease-in-out infinite}
+@keyframes si-sweep{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.si-team{animation:si-lift 2.6s ease-in-out infinite}
+.si-truck{animation:si-truck 3s ease-in-out infinite}.si-wheel{transform-origin:center;animation:si-spin 1.2s linear infinite}
+@keyframes si-truck{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+@keyframes si-spin{to{transform:rotate(360deg)}}
+.si-box1{animation:si-lift 2.4s ease-in-out infinite}.si-box2{animation:si-lift 2.4s ease-in-out .6s infinite}
+.si-gear{transform-origin:24px 24px;animation:si-spin 7s linear infinite}
+.service-card:hover .si-gear{animation-duration:2.5s}
+.si-support{animation:si-lift 2.8s ease-in-out infinite}.si-check{stroke-dasharray:22;animation:si-check 2.8s ease-in-out infinite}
+@keyframes si-check{0%{stroke-dashoffset:22}45%,100%{stroke-dashoffset:0}}
+.si-lid{transform-origin:14px 14px;animation:si-lid 2.6s ease-in-out infinite}
+@keyframes si-lid{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.service-photo img,.service-scene-icon svg g,.si-check{animation:none!important}}
