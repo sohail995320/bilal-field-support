@@ -28,13 +28,23 @@ check('Production robots, sitemap, verification and favicon match source', () =>
 check('Indexing, canonical URL, social image and factual structured data', () => {
   const html = read('dist/index.html').toString();
   assert.doesNotMatch(html, /noindex/i);
-  assert.match(html, /name="robots" content="index, follow"/);
+  assert.match(html, /name="robots" content="index, follow, max-image-preview:large/);
+  assert.match(html, /name="google-site-verification" content="[^"]+"/);
   assert.ok(html.includes(`rel="canonical" href="${production}"`));
   assert.ok(html.includes(`property="og:url" content="${production}"`));
   assert.ok(html.includes(`${production}images/social-preview.jpg`));
   const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(json.url, production); assert.equal(json.telephone, '+966598514436');
-  assert.equal(json['@type'], 'Organization');
+  const graph = json['@graph'];
+  const org = graph.find(item => item['@type'] === 'Organization');
+  assert.equal(org.url, production); assert.equal(org.telephone, '+966598514436');
+  const faq = graph.find(item => item['@type'] === 'FAQPage');
+  assert.ok(faq && faq.mainEntity.length > 0);
+  for (const q of faq.mainEntity) {
+    // Schema must only state facts visible on the page (noscript mirrors the FAQ section).
+    assert.ok(html.includes(q.name), `FAQ question not visible: ${q.name}`);
+    assert.ok(html.includes(q.acceptedAnswer.text), `FAQ answer not visible: ${q.name}`);
+  }
+  assert.ok(!JSON.stringify(json).includes('aggregateRating'), 'no invented ratings');
   for (const attr of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) assert.ok(fs.existsSync(path.join(root, 'dist', attr[1])), attr[1]);
 });
 check('All local images and fonts included, non-empty and identical in dist', () => {
@@ -53,8 +63,19 @@ check('Production JavaScript/CSS build and asset references', () => {
   assert.ok(files.some(file=>file.endsWith('.css')));
   for (const file of files) {
     const data=read(`dist/assets/${file}`); assert.ok(data.length>0);
-    if(file.endsWith('.js')) assert.ok(data.length<500000,'JavaScript exceeds 500 KB budget');
+    // Budget applies to the entry bundle visitors load first; Firebase/owner
+    // chunks are lazy-loaded only on the #owner route.
+    const entry = read('dist/index.html').toString().match(/assets\/(index-[^"]+\.js)/)?.[1];
+    if(file === entry) assert.ok(data.length<500000,'Entry JavaScript exceeds 500 KB budget');
     if(file.endsWith('.css')) for(const url of data.toString().matchAll(/url\(["']?(\/[^)"']+)/g)) assert.ok(fs.existsSync(path.join(root,'dist',url[1])),url[1]);
   }
+});
+check('Footer portfolio credit and owner dashboard route in bundle', () => {
+  const js = fs.readdirSync(path.join(root, 'dist/assets')).filter(f => f.endsWith('.js'))
+    .map(f => read(`dist/assets/${f}`).toString()).join('\n');
+  assert.ok(js.includes('https://sohail995320.github.io/My-portfolio/'), 'portfolio credit link');
+  assert.ok(js.includes('Website by Sohail Khan'), 'portfolio credit text');
+  assert.ok(js.includes('#owner'), 'owner login link');
+  assert.ok(js.includes('Owner Dashboard'), 'owner dashboard');
 });
 console.log(`\n${checks.length}/${checks.length} release checks passed. No deployment performed.`);

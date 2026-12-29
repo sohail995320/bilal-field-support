@@ -239,6 +239,8 @@ textarea.form-control { resize: vertical; min-height: 94px; }
 .footer-contact svg { color: #ffb478; }
 .site-footer .text-link { color: #ffb478; font-size: 11px; }
 .footer-bottom { border-top: 1px solid #ffffff20; padding-top: 25px; display: flex; align-items: center; justify-content: space-between; gap: 30px; color: #9fb2bf; font-size: 9px; }
+.footer-credit { color: #b5c4cf; font-size: 10px; font-weight: 650; flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; }
+.footer-credit:hover { color: #ffb478; }
 .back-top { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 750; flex-shrink: 0; min-height: 36px; }
 .floating-whatsapp { position: fixed; z-index: 35; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 22px; display: flex; align-items: center; justify-content: center; gap: 9px; background: #087847; color: #fff; border: 1px solid #ffffff45; box-shadow: 0 7px 23px #00190d35; height: 51px; border-radius: 28px; padding: 0 18px; font-size: 11px; font-weight: 750; transition: transform .2s, background .2s; }
 .floating-whatsapp:hover { transform: translateY(-3px); background: #05683c; }
